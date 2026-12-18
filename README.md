@@ -12,17 +12,29 @@ MathHarvest collects three AI-assisted research manuscripts in graph theory, ext
 
 **Graph theory · 6 pages.** How small can a counterexample to [Graffiti.pc conjecture 302](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) be? Section 4 constructs an 18-vertex graph with 40 edges: its total domination number is **7**, while the two quantities on the other side of the proposed bound sum to **5 + 1**. This is the graph in the banner, with the seven vertices of its clique highlighted.
 
+![A narrow amber seam splits a dark slab of slate.](assets/illustrations/01-counterexample.webp)
+
+*Counterexample. A single exception breaks an otherwise uniform rule.*
+
 Direct enumeration for this edition confirms those values. For positive integer excess $t$, the manuscript gives a minimum order of $5t+13$. Earlier project records report Coq checks for the general result; those checks were not rerun for this edition.
 
 ### 02 · [Intersecting families, diameter-two domination and colour coverage](manuscripts/02-intersecting-families.pdf)
 
 **Extremal combinatorics · 15 pages.** In a diameter-two graph, any two closed neighbourhoods meet. In an edge-coloured complete graph, the sets of colours incident to any two vertices also meet. Sections 1 and 6 use this connection to study two questions: how large the domination number can be, and how many colour classes must be selected so that no vertex remains isolated.
 
+![Three layers of blue and orange ink overlap around circular perforations.](assets/illustrations/02-intersection.webp)
+
+*Intersection. Overlapping stencils evoke the difference between partial and complete coverage.*
+
 The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). The manuscript’s arguments are written proofs, without a proof-assistant certificate. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
 
 ### 03 · [A computer-assisted four-powers stability bound](manuscripts/03-four-powers.pdf)
 
 **Real inequalities · 4 pages.** [Kitsune Kiriha’s original question](https://math.stackexchange.com/questions/5133689/prove-xx-xy-yx-yy-2-exp-1-e-for-x-y-0) asks about the lower bound $2+e^{-1/e}$ for $x^x+x^y+y^x+y^y$ when $x,y>0$. This note studies a quantitative strengthening. Write $M=\max(x,y)$ and $m=\min(x,y)$; the proposed extra term is
+
+![A small brass sphere rests near the lowest part of an asymmetric stone basin.](assets/illustrations/03-stability.webp)
+
+*Stability. The sphere and basin evoke how moving away from a limiting configuration incurs a penalty.*
 
 $$
 \frac{(M-e^{-1})^2+m^{1/e}}{24}.
@@ -31,6 +43,8 @@ $$
 In particular, if the four-power sum approaches its lower bound, the larger input must approach $1/e$ and the smaller input must approach zero. The argument divides the domain into four regions. For this edition, the exact interval checks were rerun on 21 one-dimensional boxes and 351 two-dimensional boxes (175 splits), along with derivative identities and rational tail estimates. These checks cover parts of the argument; the full $1/24$ result is not formalised in Coq, and the coefficient is not claimed to be optimal.
 
 ## Edition, citation and reuse
+
+The three editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
 
 - **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The dated front covers identify the public reading editions.
 - **Citation.** Cite the individual manuscript by title, edition and date, and use a commit-specific PDF link. [Citation examples](CITATION.md) are provided. The curator credit is not a declaration of sole mathematical authorship.
