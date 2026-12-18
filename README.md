@@ -1,5 +1,7 @@
 ![MathHarvest public reading edition. The cover depicts the 18-vertex graph in manuscript 01; the seven amber vertices form a clique.](assets/mathharvest-banner.svg)
 
+**English · [简体中文](README_zh.md)**
+
 # Reader’s guide
 
 **Edition 0.1 · 18 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
