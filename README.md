@@ -1,24 +1,39 @@
-# MathHarvest · 数学手稿选集
+![MathHarvest public reading edition. The cover depicts the 18-vertex graph in manuscript 01; the seven amber vertices form a clique.](assets/mathharvest-banner.svg)
 
-**公开阅读版 0.1 · 2026-12-18**  
-三篇 AI 辅助研究手稿，由 [stlin256](https://github.com/stlin256) 整理。这里提供 PDF 供阅读、核对和引用，不是经同行评议的期刊版本。没有对任何结果的首创性作保证。公开范围仅限下列文件，不含 TeX 源稿、证明工程、检验程序或内部记录。
+# Reader’s guide
 
-| 手稿 | 读什么 | 核验范围 |
-|---|---|---|
-| [01 · Total domination, distance parity and the order of an extremal graph](manuscripts/01-sharp-order.pdf) | 从一个 18 点反例出发，研究 Graffiti.pc 第 302 题在指定超额下的最小阶数。 | 本版直接枚举复算该例：18 点、40 边，全支配数 7，最小偶距离点数 5，补图参数频数 1。原研究记录有一般结论的 Coq 检验；本次没有重跑该检验。 |
-| [02 · Intersecting families, diameter-two domination and colour coverage](manuscripts/02-intersecting-families.pdf) | 用相交集族连接两个问题：直径二图的支配数，以及完全图里要选多少种颜色才能消除孤立点。 | 手写论证，无整篇形式验证。注意正文讨论的是最大值；没有声称解决按最小值理解的另一种表述。 |
-| [03 · A computer-assisted four-powers stability bound](manuscripts/03-four-powers.pdf) | 对四幂和给出系数为 1/24 的稳定余项，用精确区间计算核验有界区域。 | 本次重放一维 21 盒、二维 351 盒（175 次细分），以及导数恒等式和尾部常数检查。整篇 1/24 结论未在 Coq 中形式化；没有主张系数最优。 |
+**Edition 0.1 · 18 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
 
-每篇 PDF 的首页说明稿件来源、AI 参与和核验边界。前两篇保留 R6 时的内页及原页码，其中的 “private draft” 是历史版本标记；这三份带阅读版封面的 PDF 才是本次公开的文件。第三篇由 R10 正文重新排版。
+MathHarvest collects three AI-assisted research manuscripts in graph theory, extremal combinatorics and inequalities. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
 
-**阅读路径：** 想先独立核对一个有限例子，可从第 01 篇最后一节的显式构造开始；想看计算机辅助证明的边界，可从第 03 篇的 Evidence status 开始。第 01 篇的原问题见 [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)。
+## The manuscripts
 
-## 署名、引用和使用
+### 01 · [Total domination, distance parity and the order of an extremal graph](manuscripts/01-sharp-order.pdf)
 
-见 [CITATION.md](CITATION.md)。`stlin256` 是此选集的整理者标识，不据此推定为所有数学结果的唯一作者。稿中所引问题和既有成果应依原文分别致谢或引用。
+**Graph theory · 6 pages.** How small can a counterexample to [Graffiti.pc conjecture 302](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) be? Section 4 constructs an 18-vertex graph with 40 edges: its total domination number is **7**, while the two quantities on the other side of the proposed bound sum to **5 + 1**. This is the graph in the banner, with the seven vertices of its clique highlighted.
 
-这是**公开阅读版**，没有为本文稿另行授予一般性的开放许可；依法可以使用的情形不受影响，第三方材料的权利不因列入参考文献而改变。请勿将“可在 GitHub 阅读”表述为“已采用开放源代码或 Creative Commons 许可证”。
+Direct enumeration for this edition confirms those values. For positive integer excess $t$, the manuscript gives a minimum order of $5t+13$. Earlier project records report Coq checks for the general result; those checks were not rerun for this edition.
 
----
+### 02 · [Intersecting families, diameter-two domination and colour coverage](manuscripts/02-intersecting-families.pdf)
 
-**English.** Three AI-assisted, unrefereed mathematics manuscripts. See each cover for what was checked and what remains unverified. No general reuse licence is granted. The citation guide below identifies editions by manuscript, date and commit.
+**Extremal combinatorics · 15 pages.** In a diameter-two graph, any two closed neighbourhoods meet. In an edge-coloured complete graph, the sets of colours incident to any two vertices also meet. Sections 1 and 6 use this connection to study two questions: how large the domination number can be, and how many colour classes must be selected so that no vertex remains isolated.
+
+The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). The manuscript’s arguments are written proofs, without a proof-assistant certificate. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
+
+### 03 · [A computer-assisted four-powers stability bound](manuscripts/03-four-powers.pdf)
+
+**Real inequalities · 4 pages.** [Kitsune Kiriha’s original question](https://math.stackexchange.com/questions/5133689/prove-xx-xy-yx-yy-2-exp-1-e-for-x-y-0) asks about the lower bound $2+e^{-1/e}$ for $x^x+x^y+y^x+y^y$ when $x,y>0$. This note studies a quantitative strengthening. Write $M=\max(x,y)$ and $m=\min(x,y)$; the proposed extra term is
+
+$$
+\frac{(M-e^{-1})^2+m^{1/e}}{24}.
+$$
+
+In particular, if the four-power sum approaches its lower bound, the larger input must approach $1/e$ and the smaller input must approach zero. The argument divides the domain into four regions. For this edition, the exact interval checks were rerun on 21 one-dimensional boxes and 351 two-dimensional boxes (175 splits), along with derivative identities and rational tail estimates. These checks cover parts of the argument; the full $1/24$ result is not formalised in Coq, and the coefficient is not claimed to be optimal.
+
+## Edition, citation and reuse
+
+- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The dated front covers identify the public reading editions.
+- **Citation.** Cite the individual manuscript by title, edition and date, and use a commit-specific PDF link. [Citation examples](CITATION.md) are provided. The curator credit is not a declaration of sole mathematical authorship.
+- **Rights and scope.** The PDFs are public for reading and citation. No general reuse licence is granted; rights remain with the respective rights holders. This edition does not distribute the TeX sources, proof projects or checker programs.
+
+**Corrections or prior work?** [Open an issue](https://github.com/stlin256/MathHarvest/issues) with the paper number and the section, page or equation. For a possible earlier result, a citation and the exact statement to compare are particularly useful.
