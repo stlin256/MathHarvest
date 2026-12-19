@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="title desc">
-  <title id="title">MathHarvest · Public reading edition 0.1</title>
+  <title id="title">MathHarvest · Public reading edition 0.2</title>
   <desc id="desc">Cover of the MathHarvest manuscript collection. The diagram is the actual 18-vertex, 40-edge graph in section 4 of the first paper at t = 1, m = 0. The seven amber vertices form a clique.</desc>
   <rect x="0" y="0" width="1280" height="340" fill="#F5F0E4"/>
   <rect x="738" y="0" width="542" height="340" fill="#173C43"/>
@@ -10,12 +10,12 @@
   </g>
   <g font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" fill="#1B3640">
     <text x="55" y="170" font-size="108" letter-spacing="-4">MathHarvest</text>
-    <text x="63" y="221" font-size="32" font-style="italic">Graphs, set systems and inequalities</text>
+    <text x="63" y="221" font-size="32" font-style="italic">Combinatorics, analysis and computing</text>
   </g>
   <path d="M61 267H678" fill="none" stroke="#B4B6A6" stroke-width="1.5"/>
   <g font-family="'Courier New', 'Liberation Mono', monospace" font-size="17" fill="#3D5253">
-    <text x="62" y="303">READING EDITION 0.1</text>
-    <text x="678" y="303" text-anchor="end">18 DEC 2026</text>
+    <text x="62" y="303">READING EDITION 0.2</text>
+    <text x="678" y="303" text-anchor="end">19 DEC 2026</text>
   </g>
   <g fill="none" stroke="#46656A" stroke-width="1">
     <path d="M769 48V29h19m441 0h19v19M769 239v19h19m441 0h19v-19"/>

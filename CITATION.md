@@ -2,11 +2,14 @@
 
 请优先**引用具体手稿**，不要把整个合集当作经审稿的论文，也不要把整理者自动填作论文的唯一作者。原题、先行定理及他人方法，另按相应手稿中的参考文献引用。内容可能随修订改变；请把链接固定到你实际阅读的 Git 提交。
 
-Suggested title-first references (public reading edition 0.1, 18 December 2026):
+## Title-first references · 按手稿引用
+
+Edition 0.2 adds manuscript 04 and updates the verification notes in the reader’s guides. The first three PDFs retain their 0.1 dates. 第 01 至 03 篇仍按各自原版日期引用。
 
 1. *Total domination, distance parity and the order of an extremal graph*. MathHarvest, R6, public reading edition 0.1 (2026-12-18). AI-assisted research manuscript. [PDF](manuscripts/01-sharp-order.pdf).
 2. *Intersecting families, diameter-two domination and colour coverage*. MathHarvest, R6, public reading edition 0.1 (2026-12-18). AI-assisted research manuscript. [PDF](manuscripts/02-intersecting-families.pdf).
 3. *A computer-assisted four-powers stability bound*. MathHarvest, R10, public reading edition 0.1 (2026-12-18). AI-assisted research manuscript. [PDF](manuscripts/03-four-powers.pdf).
+4. *Sharp Merkle multiproof bounds for prescribed intervals*. MathHarvest, R11, public reading edition 0.2 (2026-12-19). AI-assisted research manuscript. [PDF](manuscripts/04-range-multiproofs.pdf).
 
 **How to pin a citation:** on the GitHub page for the PDF, press `y` to switch to a commit-specific URL, or open the file from its commit page. Append that URL to the relevant reference. There is no DOI or journal publication identified for these reading editions. If an authorised author list or version of record becomes available, prefer it.
 

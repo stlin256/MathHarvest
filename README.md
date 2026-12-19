@@ -4,9 +4,9 @@
 
 # Reader’s guide
 
-**Edition 0.1 · 18 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
+**Edition 0.2 · 19 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
 
-MathHarvest collects three AI-assisted research manuscripts in graph theory, extremal combinatorics and inequalities. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
+MathHarvest collects four AI-assisted research manuscripts in graph theory, extremal combinatorics, inequalities and authenticated data structures. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
 
 ## The manuscripts
 
@@ -18,7 +18,7 @@ MathHarvest collects three AI-assisted research manuscripts in graph theory, ext
 
 *Counterexample. A single exception breaks an otherwise uniform rule.*
 
-Direct enumeration for this edition confirms those values. For positive integer excess $t$, the manuscript gives a minimum order of $5t+13$. Earlier project records report Coq checks for the general result; those checks were not rerun for this edition.
+The original reading edition checked those values by direct enumeration. For a positive integer excess $t$, the minimum order is $5t+13$. The R11 check also covers the fixed-order statement. For every $n\ge 18$, the largest possible excess is $\lfloor(n-13)/5\rfloor$.
 
 ### 02 · [Intersecting families, diameter-two domination and colour coverage](manuscripts/02-intersecting-families.pdf)
 
@@ -28,7 +28,7 @@ Direct enumeration for this edition confirms those values. For positive integer 
 
 *Intersection. Overlapping stencils evoke the difference between partial and complete coverage.*
 
-The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). The manuscript’s arguments are written proofs, without a proof-assistant certificate. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
+The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). A new Lean check covers this reduction, including repeated rows. The asymptotic results still rely on the written arguments. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
 
 ### 03 · [A computer-assisted four-powers stability bound](manuscripts/03-four-powers.pdf)
 
@@ -42,13 +42,38 @@ $$
 \frac{(M-e^{-1})^2+m^{1/e}}{24}.
 $$
 
-In particular, if the four-power sum approaches its lower bound, the larger input must approach $1/e$ and the smaller input must approach zero. The argument divides the domain into four regions. For this edition, the exact interval checks were rerun on 21 one-dimensional boxes and 351 two-dimensional boxes (175 splits), along with derivative identities and rational tail estimates. These checks cover parts of the argument; the full $1/24$ result is not formalised in Coq, and the coefficient is not claimed to be optimal.
+In particular, if the four-power sum approaches its lower bound, the larger input must approach $1/e$ and the smaller input must approach zero. The argument divides the domain into four regions. The R11 review repeated the exact interval checks on 21 one-dimensional boxes and 351 two-dimensional boxes (175 splits), along with derivative identities and rational tail estimates. These checks cover parts of the argument; the full $1/24$ result is not formalised in Coq, and the coefficient is not claimed to be optimal.
+
+### 04 · [Sharp Merkle multiproof bounds for prescribed intervals](manuscripts/04-range-multiproofs.pdf)
+
+**Theoretical computer science · 7 pages.** How many auxiliary hashes should a verifier budget if it knows the lengths of the requested ranges before it knows their positions? In a perfect binary tree, one placement hits the maximum number of blocks at every level. Requiring at least one hidden leaf between neighbouring ranges leaves the maximum unchanged whenever the ranges still fit.
+
+![Three vermilion bars cross boundaries in a layered blue print.](assets/illustrations/04-ranges.webp)
+
+*Placement. A short interval can straddle a boundary shared by several levels.*
+
+With $2^{20}$ leaves and 16,384 disclosed, one interval needs at most **25** auxiliary digests. The exact worst case rises to **92** for four equal intervals and **125** for at most four intervals of arbitrary lengths. Figure 1 on internal page 5 shows all eleven supplied positions in a smaller example. These counts exclude the data and the encoding of the positions.
+
+[Champine](https://eprint.iacr.org/2021/038) gives proof-size algorithms for specified ranges. [Boyar et al.](https://arxiv.org/abs/2212.10963v4) study arbitrary leaves and contiguous quotes. Here the individual lengths and their order are fixed while the gaps vary. Section 6 gives the comparisons and limitations.
+
+## Verification update · 19 December 2026
+
+The covers of 01–03 record the earlier checks on 18 December. Their PDF files are unchanged.
+
+| Manuscript | Checked in R11 | Scope |
+| --- | --- | --- |
+| 01 | Coq 8.20.1, 20 modules and recursive `coqchk` | Sharp order, padded construction and fixed-order maximum. No classification of all equality graphs. |
+| 02 | Lean 4.25.0, `ColourBridge.fixed_tests` | Section 6, equivalence of the two avoidance formulations. Theorem 7 and Corollary 9 remain written proofs. |
+| 03 | Coq 8.20.1 and recursive `coqchk` for $1/48$. Exact interval and algebra checks for $1/24$. | The stronger coefficient still depends on an analytic argument outside the proof assistant. |
+| 04 | Lean 4.25.0, `RangeProof.printed_minimax`, `budget_max` and `exactly_r` | Optimum in the recursive subtree model, prescribed lengths, required gaps and run budgets. Hash security and implementation correctness are outside the formalisation. |
+
+The eight-file Lean source manifest has SHA-256 `193e4b81bff4768740cb2b44c2bab709325629772e756fbdcca55cd9260d18ff`. The manifest identifies the private proof snapshot for comparison with a future release. Independent tests covered all 65,814 masks on 1, 2, 4, 8 and 16 leaves.
 
 ## Edition, citation and reuse
 
-The three editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
+The four editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
 
-- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The dated front covers identify the public reading editions.
+- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The fourth is the R11 manuscript, first included in edition 0.2. The dated front covers identify the public reading editions.
 - **Citation.** Cite the individual manuscript by title, edition and date, and use a commit-specific PDF link. [Citation examples](CITATION.md) are provided. The curator credit is not a declaration of sole mathematical authorship.
 - **Rights and scope.** The PDFs are public for reading and citation. No general reuse licence is granted; rights remain with the respective rights holders. This edition does not distribute the TeX sources, proof projects or checker programs.
 
