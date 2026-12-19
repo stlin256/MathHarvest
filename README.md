@@ -4,9 +4,9 @@
 
 # Reader’s guide
 
-**Edition 0.2 · 19 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
+**Edition 0.3 · 19 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
 
-MathHarvest collects four AI-assisted research manuscripts in graph theory, extremal combinatorics, inequalities and authenticated data structures. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
+MathHarvest collects five AI-assisted research manuscripts in graph theory, extremal combinatorics, inequalities and authenticated data structures. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
 
 ## The manuscripts
 
@@ -28,7 +28,7 @@ The original reading edition checked those values by direct enumeration. For a p
 
 *Intersection. Overlapping stencils evoke the difference between partial and complete coverage.*
 
-The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). A new Lean check covers this reduction, including repeated rows. The asymptotic results still rely on the written arguments. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
+The reduction from colours to intersecting sets is due to Alon, Bucić, Christoph and Krivelevich in [*The power of many colours*](https://doi.org/10.1017/fms.2024.120). The R11 Lean check covers this reduction, including repeated rows. The asymptotic results still rely on the written arguments. The graph problem concerns the **maximum** domination number at a given order. Section 7 explains why the distinction from a minimum matters.
 
 ### 03 · [A computer-assisted four-powers stability bound](manuscripts/03-four-powers.pdf)
 
@@ -56,24 +56,41 @@ With $2^{20}$ leaves and 16,384 disclosed, one interval needs at most **25** aux
 
 [Champine](https://eprint.iacr.org/2021/038) gives proof-size algorithms for specified ranges. [Boyar et al.](https://arxiv.org/abs/2212.10963v4) study arbitrary leaves and contiguous quotes. Here the individual lengths and their order are fixed while the gaps vary. Section 6 gives the comparisons and limitations.
 
+### 05 · [Optimal ordered trees for Merkle interval proofs](manuscripts/05-interval-capacity.pdf)
+
+**Theoretical computer science · 10 pages.** How many records fit if both a single-record proof and every contiguous interval proof must stay within given limits? Keep the records in order and choose the binary tree before the request arrives. Theorem 1 gives the exact capacity, and Section 5 constructs a tree for every feasible size.
+
+![Olive paper folds bridge a row of cream cards and a group of adjacent terracotta cards.](assets/illustrations/05-shape.webp)
+
+*Tree shape. The order stays fixed while different folds group neighbouring records.*
+
+At $2^{20}$ leaves, allowing the largest point proof to grow from **20 to 21** auxiliary hashes reduces the best worst-case interval cost from **38 to 23**. Even with unrestricted height, 22 is impossible. At 32 bytes per hash the saving is 480 bytes in the worst case. The interval mean rises from 19.00 to 19.43 for the two layouts in Section 7 when every nonempty interval has equal probability.
+
+**Reading 04 and 05 together.** The 25-hash example in 04 fixes the disclosure length at 16,384. The 38-hash maximum in 05 allows any length, including the two leaves on opposite sides of the root split. Reshaping the tree generally changes its root. Both parties must know the new layout. Section 6 gives the exact leaf counts lost under tighter caps.
+
+**Fixed lengths.** Section 8 checks both layouts in Lean. For 16,384 consecutive leaves the peak falls from 25 to 23. For 524,288 leaves it rises from 20 to 22. Each peak is exact for its specified tree.
+
 ## Verification update · 19 December 2026
 
 The covers of 01–03 record the earlier checks on 18 December. Their PDF files are unchanged.
 
-| Manuscript | Checked in R11 | Scope |
+| Manuscript | Checks in R11 (01–04) and R12 (05) | Scope |
 | --- | --- | --- |
 | 01 | Coq 8.20.1, 20 modules and recursive `coqchk` | Sharp order, padded construction and fixed-order maximum. No classification of all equality graphs. |
 | 02 | Lean 4.25.0, `ColourBridge.fixed_tests` | Section 6, equivalence of the two avoidance formulations. Theorem 7 and Corollary 9 remain written proofs. |
 | 03 | Coq 8.20.1 and recursive `coqchk` for $1/48$. Exact interval and algebra checks for $1/24$. | The stronger coefficient still depends on an analytic argument outside the proof assistant. |
 | 04 | Lean 4.25.0, `RangeProof.printed_minimax`, `budget_max` and `exactly_r` | Optimum in the recursive subtree model, prescribed lengths, required gaps and run budgets. Hash security and implementation correctness are outside the formalisation. |
+| 05 | Lean 4.25.0, `Tree.joint_capacity`, `million`, `uniform_error` and `deficit_feasible` | Recursive certificates, optimal shape, a uniform error bound and the finite-difference law, plus fixed-length peaks for two explicit trees. The implementation and distribution tables were checked separately. |
 
-The eight-file Lean source manifest has SHA-256 `193e4b81bff4768740cb2b44c2bab709325629772e756fbdcca55cd9260d18ff`. The manifest identifies the private proof snapshot for comparison with a future release. Independent tests covered all 65,814 masks on 1, 2, 4, 8 and 16 leaves.
+The R11 eight-file Lean source manifest has SHA-256 `193e4b81bff4768740cb2b44c2bab709325629772e756fbdcca55cd9260d18ff`. The manifest identifies the private proof snapshot for comparison with a future release. Independent tests covered all 65,814 masks on 1, 2, 4, 8 and 16 leaves.
+
+The SHA-256 of the R12 nine-file Lean source manifest is `c59db95ecd08d67a506c8115f261c819bc1739b86e5f1fb5485dc8193208f101`. Independent checks covered 6,918 tree shapes, 352,058 interval queries and 7,820 boundary states.
 
 ## Edition, citation and reuse
 
-The four editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
+The five editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
 
-- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The fourth is the R11 manuscript, first included in edition 0.2. The dated front covers identify the public reading editions.
+- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The fourth is the R11 manuscript, first included in edition 0.2. The fifth is the R12 manuscript, added in edition 0.3. The dated front covers identify the public reading editions.
 - **Citation.** Cite the individual manuscript by title, edition and date, and use a commit-specific PDF link. [Citation examples](CITATION.md) are provided. The curator credit is not a declaration of sole mathematical authorship.
 - **Rights and scope.** The PDFs are public for reading and citation. No general reuse licence is granted; rights remain with the respective rights holders. This edition does not distribute the TeX sources, proof projects or checker programs.
 
