@@ -14,7 +14,7 @@ MathHarvest 收录七篇在 AI 辅助下完成的数学研究手稿，涵盖图�
 
 **图论 · 6 页。** [Graffiti.pc 第 302 号猜想](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) 的反例最小能有多小？第 4 节构造了一张有 18 个顶点、40 条边的图。它的全支配数为 **7**，而猜想上界中的两项之和为 **5 + 1**。横幅画的正是这张图，其中构成一个团的 7 个顶点已标出。
 
-![深色板岩中，一道狭窄的琥珀色裂缝贯穿石面。](assets/illustrations/01-counterexample.webp)
+<a href="assets/illustrations/01-counterexample.webp"><img src="assets/illustrations/01-counterexample.webp" alt="深色板岩中，一道狭窄的琥珀色裂缝贯穿石面。" width="360"></a>
 
 *反例：只需一个例外，就能推翻一个普遍命题。*
 
@@ -24,7 +24,7 @@ MathHarvest 收录七篇在 AI 辅助下完成的数学研究手稿，涵盖图�
 
 **极值组合 · 15 页。** 在直径为 2 的图中，任意两个顶点的闭邻域都有交集；在边染色的完全图中，任意两个顶点各自关联的颜色集合也有交集。第 1 节和第 6 节借助这一联系研究两个问题：支配数最大能有多大，以及至少要选多少种颜色，才能让选中颜色对应的边覆盖所有顶点。
 
-![蓝色与橙色的三层套色印刷在圆形镂空周围交叠。](assets/illustrations/02-intersection.webp)
+<a href="assets/illustrations/02-intersection.webp"><img src="assets/illustrations/02-intersection.webp" alt="蓝色与橙色的三层套色印刷在圆形镂空周围交叠。" width="360"></a>
 
 *相交：交叠的模板让人看到局部覆盖与完全覆盖的区别。*
 
@@ -38,7 +38,7 @@ $$
 \frac{(M-e^{-1})^2+m^{1/e}}{24}.
 $$
 
-![一颗小铜球停在不对称石槽的最低处附近。](assets/illustrations/03-stability.webp)
+<a href="assets/illustrations/03-stability.webp"><img src="assets/illustrations/03-stability.webp" alt="一颗小铜球停在不对称石槽的最低处附近。" width="360"></a>
 
 *稳定性：铜球偏离槽底的画面，对应偏离极限构型时出现的额外余项。*
 
@@ -48,7 +48,7 @@ $$
 
 **理论计算机科学 · 7 页。** 已知每段请求的长度，尚不知道它们的位置，验证者要为辅助哈希预留多少空间？在一棵满二叉树中，可以找到同一种摆放，让每一层被请求触及的分块数量同时达到最大值。即使要求相邻两段之间至少空出一片叶子，只要放得下，最大值就不变。
 
-![三条朱红色长条横跨蓝色版画中不同层级的分界线。](assets/illustrations/04-ranges.webp)
+<a href="assets/illustrations/04-ranges.webp"><img src="assets/illustrations/04-ranges.webp" alt="三条朱红色长条横跨蓝色版画中不同层级的分界线。" width="360"></a>
 
 *位置。短区间也能跨过多个层级共用的分界线。*
 
@@ -60,7 +60,7 @@ $$
 
 **理论计算机科学 · 10 页。** 如果单条记录和任意一段连续记录的证明都必须控制在各自的上限内，最多能容纳多少条记录？保持记录顺序不变，在请求到来前选定二叉树形。定理 1 给出精确容量，第 5 节为所有可行规模给出构造。
 
-![橄榄绿色纸带跨过一排米白色卡片和一组相邻的陶土红色卡片。](assets/illustrations/05-shape.webp)
+<a href="assets/illustrations/05-shape.webp"><img src="assets/illustrations/05-shape.webp" alt="橄榄绿色纸带跨过一排米白色卡片和一组相邻的陶土红色卡片。" width="360"></a>
 
 *树形。卡片的顺序不变，纸带的折法决定相邻记录如何分组。*
 
@@ -74,7 +74,7 @@ $$
 
 **理论计算机科学 · 10 页。** 怎样证明某个键不在列表里？若已知承诺中的记录严格递增，只要打开查询键两侧相邻的记录。查询键在最小值之前或最大值之后时，打开相应的边界记录即可。每片叶子只存一条记录。
 
-![电线上六只墨色燕子，中间两只相对，一根红色羽毛从空位飘落。](assets/illustrations/06-gaps.webp)
+<a href="assets/illustrations/06-gaps.webp"><img src="assets/illustrations/06-gaps.webp" alt="电线上六只墨色燕子，中间两只相对，一根红色羽毛从空位飘落。" width="360"></a>
 
 *空位。相邻的两只燕子标出了中间的空隙。*
 
@@ -88,7 +88,7 @@ $$
 
 **极值组合与认证数据结构 · 13 页。** 从六片叶子中均匀选两片。把树根两边的叶子数从 4 和 2 改成 3 和 3，单片叶子的深度分布保持不变。批量证明平均只多用 $1/15$ 个哈希，但成本为偶数的概率变化了 $9/15$。手稿图 2 画出了全部 15 种选择。
 
-![两组分叉的阶梯中，高于横线的色块落入较低的空隙。](assets/illustrations/07-batch.webp)
+<a href="assets/illustrations/07-batch.webp"><img src="assets/illustrations/07-batch.webp" alt="两组分叉的阶梯中，高于横线的色块落入较低的空隙。" width="360"></a>
 
 *填满一层。横线之上的色块代表超出预算的成本。*
 

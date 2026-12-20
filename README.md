@@ -14,7 +14,7 @@ MathHarvest collects seven AI-assisted research manuscripts in graph theory, ext
 
 **Graph theory · 6 pages.** How small can a counterexample to [Graffiti.pc conjecture 302](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) be? Section 4 constructs an 18-vertex graph with 40 edges: its total domination number is **7**, while the two quantities on the other side of the proposed bound sum to **5 + 1**. This is the graph in the banner, with the seven vertices of its clique highlighted.
 
-![A narrow amber seam splits a dark slab of slate.](assets/illustrations/01-counterexample.webp)
+<a href="assets/illustrations/01-counterexample.webp"><img src="assets/illustrations/01-counterexample.webp" alt="A narrow amber seam splits a dark slab of slate." width="360"></a>
 
 *Counterexample. A single exception breaks an otherwise uniform rule.*
 
@@ -24,7 +24,7 @@ The original reading edition checked those values by direct enumeration. For a p
 
 **Extremal combinatorics · 15 pages.** In a diameter-two graph, any two closed neighbourhoods meet. In an edge-coloured complete graph, the sets of colours incident to any two vertices also meet. Sections 1 and 6 use this connection to study two questions: how large the domination number can be, and how many colour classes must be selected so that no vertex remains isolated.
 
-![Three layers of blue and orange ink overlap around circular perforations.](assets/illustrations/02-intersection.webp)
+<a href="assets/illustrations/02-intersection.webp"><img src="assets/illustrations/02-intersection.webp" alt="Three layers of blue and orange ink overlap around circular perforations." width="360"></a>
 
 *Intersection. Overlapping stencils evoke the difference between partial and complete coverage.*
 
@@ -34,7 +34,7 @@ The reduction from colours to intersecting sets is due to Alon, Bucić, Christop
 
 **Real inequalities · 4 pages.** [Kitsune Kiriha’s original question](https://math.stackexchange.com/questions/5133689/prove-xx-xy-yx-yy-2-exp-1-e-for-x-y-0) asks about the lower bound $2+e^{-1/e}$ for $x^x+x^y+y^x+y^y$ when $x,y>0$. This note studies a quantitative strengthening. Write $M=\max(x,y)$ and $m=\min(x,y)$; the proposed extra term is
 
-![A small brass sphere rests near the lowest part of an asymmetric stone basin.](assets/illustrations/03-stability.webp)
+<a href="assets/illustrations/03-stability.webp"><img src="assets/illustrations/03-stability.webp" alt="A small brass sphere rests near the lowest part of an asymmetric stone basin." width="360"></a>
 
 *Stability. The sphere and basin evoke how moving away from a limiting configuration incurs a penalty.*
 
@@ -48,7 +48,7 @@ In particular, if the four-power sum approaches its lower bound, the larger inpu
 
 **Theoretical computer science · 7 pages.** How many auxiliary hashes should a verifier budget if it knows the lengths of the requested ranges before it knows their positions? In a perfect binary tree, one placement hits the maximum number of blocks at every level. Requiring at least one hidden leaf between neighbouring ranges leaves the maximum unchanged whenever the ranges still fit.
 
-![Three vermilion bars cross boundaries in a layered blue print.](assets/illustrations/04-ranges.webp)
+<a href="assets/illustrations/04-ranges.webp"><img src="assets/illustrations/04-ranges.webp" alt="Three vermilion bars cross boundaries in a layered blue print." width="360"></a>
 
 *Placement. A short interval can straddle a boundary shared by several levels.*
 
@@ -60,7 +60,7 @@ With $2^{20}$ leaves and 16,384 disclosed, one interval needs at most **25** aux
 
 **Theoretical computer science · 10 pages.** How many records fit if both a single-record proof and every contiguous interval proof must stay within given limits? Keep the records in order and choose the binary tree before the request arrives. Theorem 1 gives the exact capacity, and Section 5 constructs a tree for every feasible size.
 
-![Olive paper folds bridge a row of cream cards and a group of adjacent terracotta cards.](assets/illustrations/05-shape.webp)
+<a href="assets/illustrations/05-shape.webp"><img src="assets/illustrations/05-shape.webp" alt="Olive paper folds bridge a row of cream cards and a group of adjacent terracotta cards." width="360"></a>
 
 *Tree shape. The order stays fixed while different folds group neighbouring records.*
 
@@ -74,7 +74,7 @@ At $2^{20}$ leaves, allowing the largest point proof to grow from **20 to 21** a
 
 **Theoretical computer science · 10 pages.** A verifier who already trusts the strict order of a committed list can check a missing key by opening the records on either side. At an exterior gap, only the boundary record is needed. Each leaf holds one record.
 
-![Six ink-drawn swallows on a wire, with a red feather falling between the middle two.](assets/illustrations/06-gaps.webp)
+<a href="assets/illustrations/06-gaps.webp"><img src="assets/illustrations/06-gaps.webp" alt="Six ink-drawn swallows on a wire, with a red feather falling between the middle two." width="360"></a>
 
 *Absence. The neighbours mark the empty place.*
 
@@ -88,7 +88,7 @@ The corresponding 23-hash guarantee in 05 covers arbitrary contiguous intervals.
 
 **Extremal combinatorics and authenticated data structures · 13 pages.** Choose two leaves uniformly among six. The complete tree and the tree with two three-leaf children have the same individual leaf depths. Their mean batch sizes differ by just $1/15$ of a hash, yet the probability of an even cost differs by $9/15$. Figure 2 shows all fifteen pairs.
 
-![A screen print of two branching staircases, with high steps placed in lower gaps.](assets/illustrations/07-batch.webp)
+<a href="assets/illustrations/07-batch.webp"><img src="assets/illustrations/07-batch.webp" alt="A screen print of two branching staircases, with high steps placed in lower gaps." width="360"></a>
 
 *Packing a level. The steps above the line illustrate the cost in excess of a budget.*
 
