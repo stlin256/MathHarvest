@@ -4,9 +4,9 @@
 
 # Reader’s guide
 
-**Edition 0.3 · 19 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
+**Edition 0.5 · 20 December 2026 · Curated by [stlin256](https://github.com/stlin256)**
 
-MathHarvest collects five AI-assisted research manuscripts in graph theory, extremal combinatorics, inequalities and authenticated data structures. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
+MathHarvest collects seven AI-assisted research manuscripts in graph theory, extremal combinatorics, inequalities and authenticated data structures. Each PDF starts with a cover note explaining what was checked and what still rests on a written argument. The papers have not been peer reviewed. No claim of priority is made.
 
 ## The manuscripts
 
@@ -70,27 +70,59 @@ At $2^{20}$ leaves, allowing the largest point proof to grow from **20 to 21** a
 
 **Fixed lengths.** Section 8 checks both layouts in Lean. For 16,384 consecutive leaves the peak falls from 25 to 23. For 524,288 leaves it rises from 20 to 22. Each peak is exact for its specified tree.
 
-## Verification update · 19 December 2026
+### 06 · [Optimal Merkle proofs for gaps in ordered sets](manuscripts/06-gap-proofs.pdf)
+
+**Theoretical computer science · 10 pages.** A verifier who already trusts the strict order of a committed list can check a missing key by opening the records on either side. At an exterior gap, only the boundary record is needed. Each leaf holds one record.
+
+![Six ink-drawn swallows on a wire, with a red feather falling between the middle two.](assets/illustrations/06-gaps.webp)
+
+*Absence. The neighbours mark the empty place.*
+
+With $2^{20}$ records, the best worst-case gap proof costs **38, 22 or 21** auxiliary hashes under point limits of 20, 21 or 22 respectively. Even unrestricted height cannot beat 21 in this model. Under a uniform distribution on gaps, the mean rises from 20.00 to 20.61 for the first and last layouts. Section 7 proves that the sum of all gap costs is exactly the sum of all point costs.
+
+**One more record can shorten the point proof.** First minimize the gap maximum, then the point maximum. At 581,450 records the optimum is (20, 21). At 581,451 it becomes (21, 20). Section 6 proves a reversal in each size band $2^{m-1}<N\le 2^m$ for $m\ge9$, with a new layout allowed at each size.
+
+The corresponding 23-hash guarantee in 05 covers arbitrary contiguous intervals. The bound here is for neighbouring pairs and exterior gaps. Sections 2 and 9 explain why sortedness must be established separately and how [interval leaves in SMRP](https://www.ietf.org/ietf-ftp/internet-drafts/draft-grund-khatoun-pujolle-serhrouchni-smrp-00.html#appendix-F.1) change the comparison.
+
+### 07 · [Batch proofs on binary trees. Extremal laws and sharp stability](manuscripts/07-batch-laws.pdf)
+
+**Extremal combinatorics and authenticated data structures · 13 pages.** Choose two leaves uniformly among six. The complete tree and the tree with two three-leaf children have the same individual leaf depths. Their mean batch sizes differ by just $1/15$ of a hash, yet the probability of an even cost differs by $9/15$. Figure 2 shows all fifteen pairs.
+
+![A screen print of two branching staircases, with high steps placed in lower gaps.](assets/illustrations/07-batch.webp)
+
+*Packing a level. The steps above the line illustrate the cost in excess of a budget.*
+
+For any fixed number of uniformly sampled leaves, the complete tree minimizes the expected excess above **every** budget and the caterpillar maximizes it. A tie at either endpoint in mean forces a tie in distribution. The sharp constants controlling the distance to those laws are **9 and 3**. Section 11 constructs arbitrarily large examples. A smaller expected excess can still come with a larger chance of crossing one threshold.
+
+The mean comparison follows from [earlier work on subtree sizes](https://doi.org/10.1007/s11538-025-01522-1). The additional claims concern the entire cost distribution. The cost is the number of auxiliary subtree roots, with no charge for metadata.
+
+## Verification update · 20 December 2026
 
 The covers of 01–03 record the earlier checks on 18 December. Their PDF files are unchanged.
 
-| Manuscript | Checks in R11 (01–04) and R12 (05) | Scope |
+| Manuscript | Checks in R11 (01–04), R12 (05), R13 (06) and R14 (07) | Scope |
 | --- | --- | --- |
 | 01 | Coq 8.20.1, 20 modules and recursive `coqchk` | Sharp order, padded construction and fixed-order maximum. No classification of all equality graphs. |
 | 02 | Lean 4.25.0, `ColourBridge.fixed_tests` | Section 6, equivalence of the two avoidance formulations. Theorem 7 and Corollary 9 remain written proofs. |
 | 03 | Coq 8.20.1 and recursive `coqchk` for $1/48$. Exact interval and algebra checks for $1/24$. | The stronger coefficient still depends on an analytic argument outside the proof assistant. |
 | 04 | Lean 4.25.0, `RangeProof.printed_minimax`, `budget_max` and `exactly_r` | Optimum in the recursive subtree model, prescribed lengths, required gaps and run budgets. Hash security and implementation correctness are outside the formalisation. |
 | 05 | Lean 4.25.0, `Tree.joint_capacity`, `million`, `uniform_error` and `deficit_feasible` | Recursive certificates, optimal shape, a uniform error bound and the finite-difference law, plus fixed-length peaks for two explicit trees. The implementation and distribution tables were checked separately. |
+| 06 | Lean 4.25.0, `joint_service`, `frontier`, `absent_price`, `reversal` and `conservation` | Exact joint feasibility, four regimes, sorted natural-number queries, total costs and five concrete layouts. The hash implementation is tested separately. |
+| 07 | Lean 4.25.0, `both_extrema`, `both_areas`, `low_sharp_all` and `high_sharp_all` | Integer mask sums, both extrema, event and absolute tail bounds, sharp witnesses and infinite families. Probability normalization and applications are written deductions. |
 
 The R11 eight-file Lean source manifest has SHA-256 `193e4b81bff4768740cb2b44c2bab709325629772e756fbdcca55cd9260d18ff`. The manifest identifies the private proof snapshot for comparison with a future release. Independent tests covered all 65,814 masks on 1, 2, 4, 8 and 16 leaves.
 
 The SHA-256 of the R12 nine-file Lean source manifest is `c59db95ecd08d67a506c8115f261c819bc1739b86e5f1fb5485dc8193208f101`. Independent checks covered 6,918 tree shapes, 352,058 interval queries and 7,820 boundary states.
 
+The SHA-256 of the R13 sixteen-file Lean source manifest is `559ffd85f1694027e6bb4c3b83e76187758301ca706b29e893de88da61693479`. The project reuses five R12 modules. Exhaustive checks covered 23,714 tree shapes and 525,620 requests.
+
+The R14 eighteen-file Lean source manifest has SHA-256 `c815705bd4fa3af48a75adca20d523446aebd5ec399e8facce8576470ed86467`. Independent enumeration checked 521,868 unordered tree shapes through twenty leaves, with 214,021,063 budget comparisons per endpoint.
+
 ## Edition, citation and reuse
 
-The five editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
+The seven editorial illustrations were created with [Article to Art (A2A)](https://github.com/stlin256/article-to-art). They are conceptual illustrations, not mathematical figures or supporting evidence.
 
-- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The fourth is the R11 manuscript, first included in edition 0.2. The fifth is the R12 manuscript, added in edition 0.3. The dated front covers identify the public reading editions.
+- **Versions.** The first two PDFs retain their R6 inner pages and original pagination, including the historical “private draft” labels. The third is typeset from the R10 note. The fourth is the R11 manuscript, first included in edition 0.2. The fifth is the R12 manuscript, added in edition 0.3. The sixth is the R13 manuscript, added in edition 0.4. The seventh is the R14 manuscript, added in edition 0.5. The dated front covers identify the public reading editions.
 - **Citation.** Cite the individual manuscript by title, edition and date, and use a commit-specific PDF link. [Citation examples](CITATION.md) are provided. The curator credit is not a declaration of sole mathematical authorship.
 - **Rights and scope.** The PDFs are public for reading and citation. No general reuse licence is granted; rights remain with the respective rights holders. This edition does not distribute the TeX sources, proof projects or checker programs.
 
